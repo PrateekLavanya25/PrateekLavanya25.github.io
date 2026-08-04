@@ -604,7 +604,6 @@ function renderAll() {
   }).join('');
   document.querySelector('.skills-grid').innerHTML = P.skills.map(function(s) {
     return '<div class="skill-card">' +
-      '<div class="skill-lv">LV ' + Math.max(1, Math.round(s.level / 10)) + '</div>' +
       '<div class="skill-icon">' + s.icon + '</div>' +
       '<div class="skill-title">' + s.title + '</div>' +
       '<div class="skill-desc">' + s.desc + '</div>' +
