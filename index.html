@@ -336,8 +336,6 @@ body.konami h1, body.konami .nav-logo { animation: grad-shift 6s ease infinite, 
   <h1></h1>
   <div class="hero-sub"></div>
   <p class="hero-bio"></p>
-  <div class="xp-label"></div>
-  <div class="xp-bar-track"><div class="xp-bar-fill"></div></div>
   <div class="hero-cta"></div>
 </section>
 
@@ -601,21 +599,15 @@ function renderAll() {
   document.querySelector('h1').textContent = P.name;
   document.querySelector('.hero-sub').textContent = P.title;
   document.querySelector('.hero-bio').textContent = P.bio;
-  document.querySelector('.xp-label').textContent = P.xpLabel;
   document.querySelector('.hero-cta').innerHTML = P.cta.map(function(b) {
     return '<a href="' + b.href + '" class="' + (b.primary ? 'btn-primary' : 'btn-ghost') + '">' + b.label + '</a>';
   }).join('');
-  setTimeout(function() {
-    document.querySelector('.xp-bar-fill').style.width = P.xpPercent + '%';
-  }, 200);
-
   document.querySelector('.skills-grid').innerHTML = P.skills.map(function(s) {
     return '<div class="skill-card">' +
       '<div class="skill-lv">LV ' + Math.max(1, Math.round(s.level / 10)) + '</div>' +
       '<div class="skill-icon">' + s.icon + '</div>' +
       '<div class="skill-title">' + s.title + '</div>' +
       '<div class="skill-desc">' + s.desc + '</div>' +
-      '<div class="skill-bar-wrap"><div class="skill-bar" style="width:' + s.level + '%"></div></div>' +
       '</div>';
   }).join('');
 
